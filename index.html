@@ -1,567 +1,1548 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brain Leader - App & Web Development Company | London and Manchester, UK, and Dubai, UAE</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRAINLEADER · App and web studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --muted: #64748b;
+    --line: rgba(15, 23, 42, 0.08);
+    --line-strong: rgba(15, 23, 42, 0.14);
+    --blue: #2f8cff;
+    --blue-deep: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --paper: #ffffff;
+    --surface: #f8fafc;
+    --surface-2: #f1f5f9;
+    --max: 1160px;
+    --radius: 20px;
+    --radius-sm: 12px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.09), 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Outfit, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-        .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(var(--max), calc(100% - 3rem)); margin: 0 auto; }
 
-        .hover-scale {
-            transition: transform 0.3s ease;
-        }
+  .mark { width: 2rem; height: 2rem; display: block; flex: none; object-fit: contain; }
+  .mark.lg { width: 2.75rem; height: 2.75rem; }
 
-        .hover-scale:hover {
-            transform: scale(1.03);
-        }
+  /* Navigation */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    width: min(var(--max), calc(100% - 3rem));
+    margin: 0 auto;
+    min-height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .nav-links a {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+  .nav-links a:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
+  .nav-links a.nav-cta {
+    margin-left: 0.5rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.58rem 1.2rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  }
+  .nav-links a.nav-cta:hover {
+    background: var(--blue-deep);
+    color: #fff;
+  }
+  .menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
 
-        .section-title {
-            position: relative;
-        }
+  /* Buttons */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .pill:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    background: #fff;
+  }
+  .pill.solid {
+    background: var(--blue);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 10px 26px rgba(47, 140, 255, 0.32);
+  }
+  .pill.solid:hover {
+    background: var(--blue-deep);
+    box-shadow: 0 14px 32px rgba(29, 78, 216, 0.38);
+  }
 
-        .section-title:after {
-            content: '';
-            position: absolute;
-            width: 50px;
-            height: 3px;
-            background: #667eea;
-            bottom: -10px;
-            left: 0;
-        }
-    </style>
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 4.5rem 0 3.5rem;
+    text-align: center;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(47, 140, 255, 0.09) 0%, rgba(47, 140, 255, 0) 70%),
+      var(--paper);
+  }
+  .hero-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.42rem 1rem 0.42rem 0.55rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.09em;
+    color: var(--ink);
+  }
+  .hero h1 {
+    margin: 1.5rem 0 1.15rem;
+    font-size: clamp(2.4rem, 5.4vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 0.28em;
+  }
+  .rotator {
+    position: relative;
+    display: inline-grid;
+    color: var(--blue);
+    vertical-align: baseline;
+    text-align: left;
+  }
+  .rotator-sizer { display: grid; visibility: hidden; }
+  .rotator-sizer span { grid-area: 1 / 1; white-space: nowrap; }
+  .rotator-live {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 1.08em;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .rotator-live span { display: inline-block; will-change: transform; }
+
+  .hero-lead {
+    margin: 0 auto 2.75rem;
+    max-width: 44rem;
+    color: var(--muted);
+    font-size: clamp(1.02rem, 1.4vw, 1.16rem);
+    line-height: 1.65;
+  }
+  .scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .scene img {
+    width: 100%;
+    height: clamp(260px, 34vw, 460px);
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .scene .pill {
+    position: absolute;
+    left: 50%;
+    bottom: 6.5%;
+    transform: translateX(-50%);
+    backdrop-filter: blur(10px);
+  }
+  .scene .pill:hover {
+    transform: translate(-50%, -2px);
+  }
+
+  /* Sections */
+  section.block, .services, .hero { scroll-margin-top: 4.75rem; }
+  section.block { padding: 6rem 0; }
+  section.block.tinted {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .section-head {
+    max-width: 44rem;
+    margin: 0 auto 3.25rem;
+    text-align: center;
+  }
+  .block h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .block h2 span { color: var(--blue); }
+  .intro {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+
+  /* Services */
+  .services {
+    padding: 6.5rem 0 6.5rem;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 58%, rgba(47, 140, 255, 0.06) 0%, rgba(47, 140, 255, 0) 58%),
+      radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px;
+  }
+  .services-head {
+    text-align: center;
+    max-width: 44rem;
+    margin: 0 auto 3.75rem;
+  }
+  .services-head h2 {
+    margin: 0 0 0.9rem;
+    color: var(--ink);
+    font-size: clamp(2.4rem, 4.4vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  .services-head h2 span { color: var(--blue); }
+  .services-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.06rem;
+    line-height: 1.65;
+  }
+  .svc-hub {
+    display: grid;
+    grid-template-columns: 1fr 270px 1fr;
+    gap: 2.25rem;
+    align-items: center;
+    position: relative;
+  }
+  .svc-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.85rem;
+  }
+  .svc-col--left .svc-card--in { transform: translateX(26px); }
+  .svc-col--right .svc-card--in { transform: translateX(-26px); }
+  .svc-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    border-radius: 16px;
+    padding: 1.5rem 1.65rem;
+    box-shadow: 0 4px 30px rgba(15, 23, 42, 0.07);
+    cursor: default;
+    position: relative;
+    z-index: 3;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.45s ease-in-out,
+                border-color 0.45s ease-in-out,
+                box-shadow 0.45s ease-in-out,
+                color 0.45s ease-in-out;
+  }
+  .svc-card:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(260deg, var(--blue-deep) 8%, var(--ink) 96%);
+    border-color: var(--blue);
+    box-shadow: 0 20px 44px rgba(47, 140, 255, 0.24);
+  }
+  .svc-col--left .svc-card--in:hover { transform: translate(26px, -5px); }
+  .svc-col--right .svc-card--in:hover { transform: translate(-26px, -5px); }
+  .svc-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.9rem;
+  }
+  .svc-badge {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    flex: none;
+    box-shadow: 0 4px 12px rgba(47, 140, 255, 0.28);
+    transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .svc-card:hover .svc-badge {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(47, 140, 255, 0.65);
+  }
+  .svc-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    color: var(--ink);
+    transition: color 0.4s ease;
+  }
+  .svc-card:hover h3 { color: #fff; }
+  .svc-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.34rem;
+  }
+  .svc-card li {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--muted);
+    padding-left: 0.95rem;
+    position: relative;
+    transition: color 0.4s ease;
+  }
+  .svc-card li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--blue);
+    position: absolute;
+    left: 0;
+    top: 0.52em;
+    transition: background 0.4s ease;
+  }
+  .svc-card:hover li { color: rgba(255, 255, 255, 0.88); }
+  .svc-card:hover li::before { background: var(--blue); }
+
+  .svc-phone-wrap {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem 0;
+  }
+  .svc-rings {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 240px;
+    height: 350px;
+    pointer-events: none;
+  }
+  .svc-rings span {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    border: 2px solid rgba(47, 140, 255, 0.52);
+    box-shadow: 0 0 18px rgba(47, 140, 255, 0.3), inset 0 0 24px rgba(47, 140, 255, 0.1);
+    opacity: 0;
+    transform: scale(0.94);
+    animation: svc-pulse 3.6s cubic-bezier(0.16, 0.84, 0.44, 1) infinite;
+    will-change: transform, opacity;
+  }
+  .svc-rings span:nth-child(2) { animation-delay: 1.2s; }
+  .svc-rings span:nth-child(3) { animation-delay: 2.4s; }
+  @keyframes svc-pulse {
+    0% { transform: scale(0.94); opacity: 0.85; }
+    75% { transform: scale(1.42); opacity: 0.18; }
+    100% { transform: scale(1.52); opacity: 0; }
+  }
+  .svc-phone {
+    position: relative;
+    z-index: 2;
+    width: 244px;
+    aspect-ratio: 9 / 18.5;
+    border-radius: 38px;
+    background: #ffffff;
+    border: 8px solid #111827;
+    box-shadow: 0 28px 65px rgba(15, 23, 42, 0.16), 0 6px 18px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.75rem 1.25rem;
+    gap: 1rem;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  }
+  .svc-phone::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 68px;
+    height: 16px;
+    border-radius: 999px;
+    background: #111827;
+  }
+  .svc-phone img {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+  .svc-phone-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--blue-deep);
+    text-align: center;
+    min-height: 2.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+  }
+  .svc-phone.is-lit {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 32px 72px rgba(47, 140, 255, 0.24), 0 8px 22px rgba(15, 23, 42, 0.1);
+  }
+  .svc-phone.is-lit img { transform: scale(1.06); }
+
+  /* Portfolio */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.35rem;
+  }
+  .work-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--line-strong);
+  }
+  .work-card .cover {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .work-thumb {
+    aspect-ratio: 1 / 1;
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .work-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: grayscale(100%) brightness(0.6) contrast(6);
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+  .work-thumb img[src*="zongio"] {
+    filter: grayscale(100%) brightness(1.18) contrast(1.45);
+  }
+  .work-thumb img[src*="elitecompetitions"] {
+    filter: grayscale(100%) brightness(1.32) contrast(1.1);
+  }
+  .work-card:hover .work-thumb img {
+    transform: scale(1.03);
+    filter: none !important;
+  }
+  .work-card .body {
+    padding: 1.2rem 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .work-card h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--blue);
+  }
+  .work-card p {
+    margin: 0 0 0.9rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .work-card .tag {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: var(--surface-2);
+    padding: 0.26rem 0.62rem;
+    border-radius: 999px;
+  }
+  .work-card .out {
+    padding: 0.85rem 1.25rem 1.05rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .work-card .out a {
+    transition: color 0.16s ease;
+  }
+  .work-card .out a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  /* Process — dramatic expanding vertical photo panels */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.85rem;
+    height: 440px;
+  }
+  .steps li {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #0a1628;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem 1.35rem;
+    transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  }
+  .steps li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.56) 0%, rgba(15, 23, 42, 0.06) 42%, rgba(15, 23, 42, 0.78) 100%);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .steps li.is-active {
+    flex: 2.6 1 0;
+    box-shadow: 0 24px 56px rgba(15, 23, 42, 0.22);
+  }
+  .steps li > * { position: relative; z-index: 2; }
+  .step-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .steps strong {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: rgba(47, 140, 255, 0.85);
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+  }
+  .steps h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .steps p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 24rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.32s ease, transform 0.32s ease;
+  }
+  .steps li.is-active p {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.14s;
+  }
+
+  /* Merged Vision & Team (light backdrop + single-card carousel) */
+  .people-section {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 6.5rem 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 4.75rem;
+  }
+  .people-grid {
+    display: grid;
+    grid-template-columns: 0.52fr 0.48fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .people-copy h2 {
+    margin: 0 0 2.25rem;
+    font-size: clamp(2.35rem, 4.1vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .people-copy h2 span { color: var(--blue); }
+  .people-copy h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .people-copy p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.65;
+    max-width: 28rem;
+  }
+  .people-divider {
+    width: 100%;
+    max-width: 14rem;
+    height: 1px;
+    background: rgba(47, 140, 255, 0.35);
+    margin: 1.75rem 0;
+    border: 0;
+  }
+  .team-carousel {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .team-viewport {
+    overflow: hidden;
+  }
+  .team-track {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .person {
+    flex: 0 0 100%;
+    min-width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .person img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    background: var(--surface-2);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  }
+  .team-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+  }
+  .team-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .team-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.16);
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .team-dot.is-active {
+    width: 24px;
+    background: var(--blue);
+  }
+  .team-arrows {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .team-arrow {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .team-arrow:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: rgba(47, 140, 255, 0.05);
+  }
+  .person h3 {
+    margin: 0 0 0.12rem;
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .person .role {
+    margin: 0 0 0.45rem;
+    color: var(--blue);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .person p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  /* Spare time — 4 compact cards in one row */
+  .spare {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1rem;
+  }
+  .spare article {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .spare article:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .spare-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .spare img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.05);
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+  .spare article:hover img {
+    transform: scale(1.03);
+    filter: none;
+  }
+  .spare-body {
+    padding: 0.95rem 1.05rem 1.1rem;
+  }
+  .spare h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--blue);
+  }
+  .spare p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.48;
+  }
+
+  /* Closing CTA */
+  .close-section { padding: 0; }
+  .close {
+    background:
+      radial-gradient(60% 80% at 80% 0%, rgba(47, 140, 255, 0.28) 0%, rgba(47, 140, 255, 0) 65%),
+      var(--ink);
+    color: #fff;
+    border-radius: 0;
+    padding: 5.5rem 1.5rem;
+    text-align: center;
+  }
+  .close h2 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    color: #fff;
+  }
+  .close p {
+    margin: 0 auto 2rem;
+    max-width: 36rem;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 3.5rem 0 2.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    background: var(--paper);
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: 1.5fr 0.75fr 0.9fr;
+    gap: 2.5rem;
+  }
+  .foot-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    margin-bottom: 0.85rem;
+  }
+  footer strong {
+    display: block;
+    color: var(--ink);
+    font-size: 0.92rem;
+    margin-bottom: 0.7rem;
+  }
+  footer a { color: var(--ink-soft); transition: color 0.16s ease; }
+  footer a:hover { color: var(--blue-deep); }
+  footer ul { margin: 0; padding: 0; list-style: none; }
+  footer li { margin: 0.35rem 0; }
+  .foot-email {
+    color: var(--blue-deep);
+    font-weight: 600;
+  }
+  .legal {
+    margin: 2.5rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 1040px) {
+    .work-grid, .spare { grid-template-columns: repeat(2, 1fr); }
+    .steps { flex-direction: column; height: auto; }
+    .steps li, .steps li.is-active { flex: none; min-height: 200px; }
+    .steps p { opacity: 1; transform: none; }
+    .svc-hub, .people-grid, .foot { grid-template-columns: 1fr; gap: 2.5rem; }
+    .people-copy { text-align: center; }
+    .people-copy p { margin: 0 auto; }
+    .people-divider { margin: 1.5rem auto; }
+    .svc-col--left .svc-card--in, .svc-col--right .svc-card--in { transform: none; }
+    .svc-col--left .svc-card--in:hover, .svc-col--right .svc-card--in:hover { transform: translateY(-5px); }
+    .svc-phone-wrap { order: -1; padding: 0.5rem 0 1rem; }
+    .svc-phone { width: 200px; }
+    .svc-rings { width: 200px; height: 290px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .offer[open] ul { animation: none; }
+    .work-card, .pill, .spare img, .work-thumb img { transition: none; }
+  }
+  @media (hover: none) {
+    .work-thumb img, .spare img { filter: none !important; }
+  }
+  @media (max-width: 720px) {
+    .wrap, .nav-inner { width: calc(100% - 2rem); }
+    .menu-btn { display: inline-flex; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 0.9rem 1rem 1.15rem;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: var(--shadow-md);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a.nav-cta { margin: 0.4rem 0 0; }
+    .hero { padding: 3rem 0 2.5rem; }
+    section.block { padding: 4rem 0; }
+    .services { padding: 4.5rem 0 4rem; }
+    .spare { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    .people-section { padding: 4.5rem 0; }
+    .people-row--3, .people-row--2 { grid-template-columns: repeat(2, 1fr); width: 100%; gap: 0.85rem; }
+    .work-thumb img, .spare img { filter: none !important; }
+    .work-thumb { padding: 0.8rem; }
+    .work-card .body { padding: 0.85rem 0.85rem 0.75rem; }
+    .work-card h3 { font-size: 0.98rem; }
+    .work-card p { font-size: 0.82rem; margin-bottom: 0.65rem; }
+    .work-card .out { padding: 0.65rem 0.85rem 0.8rem; font-size: 0.76rem; gap: 0.35rem 0.6rem; }
+    .person { padding: 0.85rem; }
+    .person img { margin-bottom: 0.7rem; border-radius: 10px; }
+    .person h3 { font-size: 0.98rem; }
+    .person .role { font-size: 0.78rem; margin-bottom: 0.4rem; }
+    .person p { font-size: 0.82rem; }
+    .offer ul { padding-left: 0; }
+    .scene .pill { bottom: 5%; padding: 0.65rem 1.25rem; font-size: 0.9rem; }
+    .close { padding: 3rem 1.5rem; }
+  }
+</style>
 </head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img class="mark" src="images/BLC-logo-short.png" alt="">
+        <span>BRAINLEADER</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#vision">Vision</a>
+        <a class="nav-cta" href="mailto:ben@brainleadercompany.com">Talk to us</a>
+      </nav>
+    </div>
+  </header>
 
-<body class="bg-gray-50">
-    <!-- Navigation -->
-    <nav class="bg-white shadow-lg fixed w-full z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <div class="flex items-center">
-                    <div class="flex-shrink-0 flex items-center">
-                        <img src="images/BLC-logo.png" alt="Brain Leader" class="h-10">
-                    </div>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#"
-                            class="text-gray-900 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
-                        <a href="#services"
-                            class="text-gray-900 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Services</a>
-                        <a href="#vision"
-                            class="text-gray-900 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Vision</a>
-                        <a href="#process"
-                            class="text-gray-900 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Work
-                            Process</a>
-                        <a href="#portfolio"
-                            class="text-gray-900 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Portfolio</a>
-                        <a href="#team"
-                            class="text-gray-900 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Team</a>
-                        <a href="#activities"
-                            class="text-gray-900 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Activities</a>
-                    </div>
-                </div>
-                <div class="md:hidden flex items-center">
-                    <button
-                        class="mobile-menu-button p-2 rounded-md text-gray-700 hover:text-indigo-600 focus:outline-none">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Mobile Menu -->
-        <div class="mobile-menu hidden md:hidden">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white">
-                <a href="#"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600">Home</a>
-                <a href="#services"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600">Services</a>
-                <a href="#vision"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600">Vision</a>
-                <a href="#process"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600">Work
-                    Process</a>
-                <a href="#portfolio"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600">Portfolio</a>
-                <a href="#team"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600">Team</a>
-                <a href="#activities"
-                    class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-indigo-600">Our
-                    Activities</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="gradient-bg pt-24 pb-16 md:pt-32 md:pb-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="md:flex items-center justify-between space-x-8">
-                <div class="md:w-1/2 text-white">
-                    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">App & Web Development<br>Company
-                        <span class="block text-2xl md:text-3xl font-semibold mt-3">London and Manchester, UK, and Dubai, UAE</span>
-                    </h1>
-                    <p class="text-xl mb-8">We build digital products that deliver results with clean code, agile
-                        development, and established processes.</p>
-                    <a href="#services"
-                        class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">Our
-                        Services</a>
-                </div>
-                <div class="md:w-1/2 mt-8 md:mt-0">
-                    <img src="images/r_slider_3_2.png" alt="App Development"
-                        class="rounded-lg shadow-2xl w-full hover-scale">
-                </div>
-            </div>
-        </div>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <h1 aria-label="Develop Applications">
+          <span>Develop</span>
+          <span class="rotator">
+            <span class="rotator-sizer" aria-hidden="true">
+              <span>Applications</span>
+              <span>Websites</span>
+              <span>AI System</span>
+            </span>
+            <span class="rotator-live" id="rotator-live" aria-hidden="true"></span>
+          </span>
+        </h1>
+        <p class="hero-lead">We design, develop and deliver digital solutions that help businesses move forward. Whether you're launching an MVP, building a custom application, modernising existing systems or integrating AI into your workflow, we partner with you from concept to execution with clarity, speed and purpose.</p>
+      </div>
+      <div class="scene">
+        <img src="images/hero-banner-clean.jpg" alt="Brain Leader Company web and app projects">
+        <a class="pill" href="mailto:ben@brainleadercompany.com">Talk to us</a>
+      </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-12 section-title">Our Services</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-gray-50 p-6 rounded-xl hover-scale shadow-sm">
-                    <div class="text-indigo-600 mb-4">
-                        <i class="fas fa-chart-line text-3xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Products That Deliver</h3>
-                    <p class="text-gray-600">We define objectives with you and ensure they're met - whether financial
-                        metrics, user numbers, or engagement. We track them all.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-xl hover-scale shadow-sm">
-                    <div class="text-indigo-600 mb-4">
-                        <i class="fas fa-tasks text-3xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Agile Development</h3>
-                    <p class="text-gray-600">Working in agile sprints to deliver quality products on time. We use
-                        ReactNative for cross-platform iOS, Android, and Web solutions.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-xl hover-scale shadow-sm">
-                    <div class="text-indigo-600 mb-4">
-                        <i class="fas fa-sitemap text-3xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Established Processes</h3>
-                    <p class="text-gray-600">From onboarding to testing, our streamlined processes ensure a smooth
-                        experience while delivering premium quality products.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-xl hover-scale shadow-sm">
-                    <div class="text-indigo-600 mb-4">
-                        <i class="fas fa-code text-3xl"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-3">Clean Code</h3>
-                    <p class="text-gray-600">We take pride in writing clean, organized, and bug-free code that stands
-                        the test of time, all while meeting deadlines.</p>
-                </div>
-            </div>
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="services-head">
+          <h2>Dive Into Our <span>Services</span></h2>
+          <p>From turning early-stage ideas into digital products to helping established businesses embrace AI, we bring together strategy, design and technology to solve real business challenges.</p>
         </div>
+        <div class="svc-hub">
+          <div class="svc-col svc-col--left">
+            <article class="svc-card" data-label="01 · Product Design">
+              <div class="svc-card-head">
+                <span class="svc-badge">01</span>
+                <h3>Product Design &amp; Prototyping</h3>
+              </div>
+              <ul>
+                <li>Product discovery and planning</li>
+                <li>UX/UI design</li>
+                <li>User journeys and wireframing</li>
+                <li>Interactive prototyping</li>
+                <li>Concept validation</li>
+              </ul>
+            </article>
+            <article class="svc-card svc-card--in" data-label="03 · Web &amp; App">
+              <div class="svc-card-head">
+                <span class="svc-badge">03</span>
+                <h3>Web &amp; App Development</h3>
+              </div>
+              <ul>
+                <li>Website development</li>
+                <li>Mobile app development</li>
+                <li>Web applications and SaaS platforms</li>
+                <li>Custom dashboards and portals</li>
+                <li>Ongoing development and optimisation</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="svc-phone-wrap" aria-hidden="true">
+            <div class="svc-rings"><span></span><span></span><span></span></div>
+            <div class="svc-phone" id="svc-phone">
+              <img src="images/BLC-logo-short.png" alt="">
+              <span class="svc-phone-label" id="svc-phone-label">BRAINLEADER</span>
+            </div>
+          </div>
+
+          <div class="svc-col svc-col--right">
+            <article class="svc-card" data-label="02 · MVP Development">
+              <div class="svc-card-head">
+                <span class="svc-badge">02</span>
+                <h3>MVP Development</h3>
+              </div>
+              <ul>
+                <li>MVP strategy and scoping</li>
+                <li>Feature prioritisation</li>
+                <li>Product design and development</li>
+                <li>Testing and quality assurance</li>
+                <li>Launch and iteration</li>
+              </ul>
+            </article>
+            <article class="svc-card svc-card--in" data-label="04 · AI Transformation">
+              <div class="svc-card-head">
+                <span class="svc-badge">04</span>
+                <h3>AI Transformation &amp; Business Enablement</h3>
+              </div>
+              <ul>
+                <li>AI strategy and consulting</li>
+                <li>AI tools and systems integration</li>
+                <li>Workflow automation</li>
+                <li>AI training and team coaching</li>
+                <li>AI adoption and implementation support</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Vision Section -->
-    <section id="vision" class="py-16 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="md:flex items-center">
-                <div class="md:w-1/2 mb-8 md:mb-0">
-                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
-                        alt="Our Vision" class="rounded-lg shadow-lg w-full hover-scale">
-                </div>
-                <div class="md:w-1/2 md:pl-12">
-                    <h2 class="text-3xl font-bold text-gray-800 mb-6 section-title">Our Vision</h2>
-                    <p class="text-gray-600 mb-4">We envision creating three products with over a million users,
-                        generating substantial profits, and maintained by a compact team of investors, clients, and
-                        workers.</p>
-                    <p class="text-gray-600 mb-6">Our focus is on developing sustainable and profitable digital products
-                        that benefit clients worldwide while fostering long-term relationships that help them achieve
-                        their full potential.</p>
-                    <div class="bg-indigo-100 border-l-4 border-indigo-600 p-4">
-                        <p class="text-gray-800 italic">"We emphasise long lasting relationships with our clients which
-                            allow them to fulfil their potential by using digital solutions to enhance customer
-                            experience and profitability."</p>
-                    </div>
-                </div>
-            </div>
+    <section class="block tinted" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Our <span>Portfolio</span></h2>
+          <p class="intro">Check out some of our recent projects and success stories.</p>
         </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <a class="cover" href="portfolio/pocket-fit.html">
+              <div class="work-thumb">
+                <img src="images/portfolio/pocket-fit-square.png" alt="Pocket Fit">
+              </div>
+              <div class="body">
+                <h3>Pocket Fit</h3>
+                <p>Workout and food tracking, including a meal from a photo</p>
+                <span class="tag">iOS / Android</span>
+              </div>
+            </a>
+            <div class="out">
+              <a href="https://www.pocket-fit.app/" target="_blank" rel="noopener noreferrer">pocket-fit.app</a>
+              <a href="https://apps.apple.com/app/pocket-fit-personal-trainer/id6748518785" target="_blank" rel="noopener noreferrer">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.pocketsquats" target="_blank" rel="noopener noreferrer">Google Play</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="cover" href="portfolio/elite-competitions.html">
+              <div class="work-thumb">
+                <img src="images/portfolio/elitecompetitions-logo.png" alt="Elite Competitions">
+              </div>
+              <div class="body">
+                <h3>Elite Competitions</h3>
+                <p>Competition management platform</p>
+                <span class="tag">React / React Native / Node / Firebase</span>
+              </div>
+            </a>
+            <div class="out">
+              <a href="https://www.elitecompetitions.co.uk/" target="_blank" rel="noopener noreferrer">elitecompetitions.co.uk</a>
+              <a href="https://apps.apple.com/gb/app/elite-competitions/id1374463238" target="_blank" rel="noopener noreferrer">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.elitecompetitions.mobile" target="_blank" rel="noopener noreferrer">Google Play</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="cover" href="portfolio/social-media-check.html">
+              <div class="work-thumb">
+                <img src="images/portfolio/smc-logo.png" alt="Social Media Check">
+              </div>
+              <div class="body">
+                <h3>Social Media Check</h3>
+                <p>UK compliant, fully-consented checks</p>
+                <span class="tag">React / WP / Node / Python / AWS</span>
+              </div>
+            </a>
+            <div class="out">
+              <a href="https://socialmediacheck.com/" target="_blank" rel="noopener noreferrer">socialmediacheck.com</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="cover" href="portfolio/greedier.html">
+              <div class="work-thumb">
+                <img src="images/portfolio/greedier-logo.png" alt="Greedier">
+              </div>
+              <div class="body">
+                <h3>Greedier</h3>
+                <p>Followers, likes, and views, packages from £1.50</p>
+                <span class="tag">React Native / Wordpress</span>
+              </div>
+            </a>
+            <div class="out">
+              <a href="https://www.greediersocialmedia.co.uk/" target="_blank" rel="noopener noreferrer">greediersocialmedia.co.uk</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="cover" href="portfolio/zongio.html">
+              <div class="work-thumb">
+                <img src="images/portfolio/zongio-logo.png" alt="Zongio">
+              </div>
+              <div class="body">
+                <h3>Zongio</h3>
+                <p>Create music collaboratively around the world</p>
+                <span class="tag">Next / Supabase</span>
+              </div>
+            </a>
+            <div class="out">
+              <a href="https://zongio.com/" target="_blank" rel="noopener noreferrer">zongio.com</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="cover" href="portfolio/sell-any-machine.html">
+              <div class="work-thumb">
+                <img src="images/portfolio/sam-logo.png" alt="Sell Any Machine">
+              </div>
+              <div class="body">
+                <h3>Sell Any Machine</h3>
+                <p>Sell a used construction machine to dealers across Europe</p>
+                <span class="tag">Website / iOS / Android</span>
+              </div>
+            </a>
+            <div class="out">
+              <a href="https://www.sellanymachine.com/" target="_blank" rel="noopener noreferrer">sellanymachine.com</a>
+              <a href="https://apps.apple.com/app/trade-any-machine/id6777162888" target="_blank" rel="noopener noreferrer">App Store</a>
+              <a href="https://play.google.com/store/apps/details?id=com.sellanymachine" target="_blank" rel="noopener noreferrer">Google Play</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="cover" href="portfolio/udemy.html">
+              <div class="work-thumb">
+                <img src="images/portfolio/udemy-logo.jpg" alt="Udemy">
+              </div>
+              <div class="body">
+                <h3>Udemy</h3>
+                <p>Android development course</p>
+                <span class="tag">Android</span>
+              </div>
+            </a>
+            <div class="out">
+              <a href="https://www.udemy.com/course/android-fr/" target="_blank" rel="noopener noreferrer">udemy.com</a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <a class="cover" href="portfolio/escp.html">
+              <div class="work-thumb">
+                <img src="images/portfolio/escp-logo.png" alt="ESCP Business School">
+              </div>
+              <div class="body">
+                <h3>ESCP Business School</h3>
+                <p>Lecturing the IoT module</p>
+                <span class="tag">Python</span>
+              </div>
+            </a>
+            <div class="out">
+              <a href="https://escp.eu/" target="_blank" rel="noopener noreferrer">escp.eu</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Work Process Section -->
-    <section id="process" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-12 text-center section-title mx-auto"
-                style="width: fit-content;">Work Process</h2>
-            <div class="grid md:grid-cols-4 gap-8">
-                <!-- Step 1 -->
-                <div class="text-center">
-                    <div class="bg-indigo-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
-                        <span class="text-2xl font-bold text-indigo-600">1</span>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Discovery</h3>
-                    <p class="text-gray-600">Understanding your business goals and project requirements.</p>
-                </div>
-                <!-- Step 2 -->
-                <div class="text-center">
-                    <div class="bg-indigo-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
-                        <span class="text-2xl font-bold text-indigo-600">2</span>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Planning</h3>
-                    <p class="text-gray-600">Creating a roadmap with milestones and deliverables.</p>
-                </div>
-                <!-- Step 3 -->
-                <div class="text-center">
-                    <div class="bg-indigo-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
-                        <span class="text-2xl font-bold text-indigo-600">3</span>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Development</h3>
-                    <p class="text-gray-600">Building your product with clean code and agile practices.</p>
-                </div>
-                <!-- Step 4 -->
-                <div class="text-center">
-                    <div class="bg-indigo-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
-                        <span class="text-2xl font-bold text-indigo-600">4</span>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2">Launch & Growth</h3>
-                    <p class="text-gray-600">Deploying and optimizing your product for success.</p>
-                </div>
-            </div>
+    <section class="block" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Work <span>Process</span></h2>
         </div>
+        <ol class="steps" id="process-panels">
+          <li class="is-active" style="background-image: url('images/process/discovery.jpg');">
+            <div class="step-head">
+              <strong>01</strong>
+              <h3>Discovery</h3>
+            </div>
+            <p>Understanding your business goals and project requirements.</p>
+          </li>
+          <li style="background-image: url('images/process/planning.jpg');">
+            <div class="step-head">
+              <strong>02</strong>
+              <h3>Planning</h3>
+            </div>
+            <p>Creating a roadmap with milestones and deliverables.</p>
+          </li>
+          <li style="background-image: url('images/process/development.jpg');">
+            <div class="step-head">
+              <strong>03</strong>
+              <h3>Development</h3>
+            </div>
+            <p>Building your product with clean code and agile practices.</p>
+          </li>
+          <li style="background-image: url('images/process/launch.jpg');">
+            <div class="step-head">
+              <strong>04</strong>
+              <h3>Launch &amp; growth</h3>
+            </div>
+            <p>Deploying and optimizing your product for success.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-16 bg-gray-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-12 text-center section-title mx-auto"
-                style="width: fit-content;">Our Portfolio</h2>
-            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">Check out some of our recent projects and
-                success stories.</p>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 w-[90%] mx-auto">
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 max-w-xs mx-auto w-full">
-                    <a href="portfolio/pocket-fit.html" class="block focus-visible:ring-2 focus-visible:ring-indigo-500">
-                        <img src="images/portfolio/pocket-fit-logo.png" alt="Pocket Fit" class="w-full aspect-square object-cover">
-                        <div class="p-4 pb-2">
-                            <h3 class="text-lg font-semibold mb-2">Pocket Fit</h3>
-                            <p class="text-gray-600 mb-3 text-sm">Workout and food tracking, including a meal from a photo</p>
-                            <span class="text-xs text-indigo-600">iOS / Android</span>
-                        </div>
-                    </a>
-                    <div class="px-4 pb-4 flex flex-wrap gap-x-3 gap-y-1">
-                        <a href="https://www.pocket-fit.app/" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">pocket-fit.app</a>
-                        <a href="https://apps.apple.com/app/pocket-fit-personal-trainer/id6748518785" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">App Store</a>
-                        <a href="https://play.google.com/store/apps/details?id=com.pocketsquats" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">Google Play</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 max-w-xs mx-auto w-full">
-                    <a href="portfolio/elite-competitions.html" class="block focus-visible:ring-2 focus-visible:ring-indigo-500">
-                        <img src="images/portfolio/elitecompetitions-logo.png" alt="" class="w-full aspect-square object-cover">
-                        <div class="p-4 pb-2">
-                            <h3 class="text-lg font-semibold mb-2">Elite Competitions</h3>
-                            <p class="text-gray-600 mb-3 text-sm">Competition management platform</p>
-                            <span class="text-xs text-indigo-600">React / React Native / Node / Firebase</span>
-                        </div>
-                    </a>
-                    <div class="px-4 pb-4 flex flex-wrap gap-x-3 gap-y-1">
-                        <a href="https://www.elitecompetitions.co.uk/" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">elitecompetitions.co.uk</a>
-                        <a href="https://apps.apple.com/gb/app/elite-competitions/id1374463238" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">App Store</a>
-                        <a href="https://play.google.com/store/apps/details?id=com.elitecompetitions.mobile" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">Google Play</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 max-w-xs mx-auto w-full">
-                    <a href="portfolio/social-media-check.html" class="block focus-visible:ring-2 focus-visible:ring-indigo-500">
-                        <img src="images/portfolio/smc-logo.png" alt="" class="w-full aspect-square object-cover">
-                        <div class="p-4 pb-2">
-                            <h3 class="text-lg font-semibold mb-2">Social Media Check</h3>
-                            <p class="text-gray-600 mb-3 text-sm">UK compliant, fully-consented checks</p>
-                            <span class="text-xs text-indigo-600">React / WP / Node / Python / AWS</span>
-                        </div>
-                    </a>
-                    <div class="px-4 pb-4">
-                        <a href="https://socialmediacheck.com/" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">socialmediacheck.com</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 max-w-xs mx-auto w-full">
-                    <a href="portfolio/greedier.html" class="block focus-visible:ring-2 focus-visible:ring-indigo-500">
-                        <img src="images/portfolio/greedier-logo.png" alt="" class="w-full aspect-square object-cover">
-                        <div class="p-4 pb-2">
-                            <h3 class="text-lg font-semibold mb-2">Greedier</h3>
-                            <p class="text-gray-600 mb-3 text-sm">Followers, likes, and views, packages from £1.50</p>
-                            <span class="text-xs text-indigo-600">React Native / Wordpress</span>
-                        </div>
-                    </a>
-                    <div class="px-4 pb-4">
-                        <a href="https://www.greediersocialmedia.co.uk/" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">greediersocialmedia.co.uk</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 max-w-xs mx-auto w-full">
-                    <a href="portfolio/zongio.html" class="block focus-visible:ring-2 focus-visible:ring-indigo-500">
-                        <img src="images/portfolio/zongio-logo.png" alt="" class="w-full aspect-square object-cover">
-                        <div class="p-4 pb-2">
-                            <h3 class="text-lg font-semibold mb-2">Zongio</h3>
-                            <p class="text-gray-600 mb-3 text-sm">Create music collaboratively around the world</p>
-                            <span class="text-xs text-indigo-600">Next / Supabase</span>
-                        </div>
-                    </a>
-                    <div class="px-4 pb-4">
-                        <a href="https://zongio.com/" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">zongio.com</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 max-w-xs mx-auto w-full">
-                    <a href="portfolio/sell-any-machine.html" class="block focus-visible:ring-2 focus-visible:ring-indigo-500">
-                        <img src="images/portfolio/sam-logo.png" alt="Sell Any Machine" class="w-full aspect-square object-cover">
-                        <div class="p-4 pb-2">
-                            <h3 class="text-lg font-semibold mb-2">Sell Any Machine</h3>
-                            <p class="text-gray-600 mb-3 text-sm">Sell a used construction machine to dealers across Europe</p>
-                            <span class="text-xs text-indigo-600">Website / iOS / Android</span>
-                        </div>
-                    </a>
-                    <div class="px-4 pb-4 flex flex-wrap gap-x-3 gap-y-1">
-                        <a href="https://www.sellanymachine.com/" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">sellanymachine.com</a>
-                        <a href="https://apps.apple.com/app/trade-any-machine/id6777162888" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">App Store</a>
-                        <a href="https://play.google.com/store/apps/details?id=com.sellanymachine" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">Google Play</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 max-w-xs mx-auto w-full">
-                    <a href="portfolio/udemy.html" class="block focus-visible:ring-2 focus-visible:ring-indigo-500">
-                        <img src="images/portfolio/udemy-logo.jpg" alt="" class="w-full aspect-square object-cover">
-                        <div class="p-4 pb-2">
-                            <h3 class="text-lg font-semibold mb-2">Udemy</h3>
-                            <p class="text-gray-600 mb-3 text-sm">Android development course</p>
-                            <span class="text-xs text-indigo-600">Android</span>
-                        </div>
-                    </a>
-                    <div class="px-4 pb-4">
-                        <a href="https://www.udemy.com/course/android-fr/" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">udemy.com</a>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 max-w-xs mx-auto w-full">
-                    <a href="portfolio/escp.html" class="block focus-visible:ring-2 focus-visible:ring-indigo-500">
-                        <img src="images/portfolio/escp-logo.png" alt="" class="w-full aspect-square object-cover">
-                        <div class="p-4 pb-2">
-                            <h3 class="text-lg font-semibold mb-2">ESCP Business School</h3>
-                            <p class="text-gray-600 mb-3 text-sm">Lecturing the IoT module</p>
-                            <span class="text-xs text-indigo-600">Python</span>
-                        </div>
-                    </a>
-                    <div class="px-4 pb-4">
-                        <a href="https://escp.eu/" target="_blank" rel="noopener noreferrer" class="text-xs text-indigo-600 underline hover:text-indigo-800">escp.eu</a>
-                    </div>
-                </div>
-            </div>
+    <section class="people-section" id="vision">
+      <div class="wrap people-grid" id="team">
+        <div class="people-copy">
+          <h2>The Team Behind <span>Every Build</span></h2>
+          <h3>Mission</h3>
+          <p>We partner with founders and growing businesses to turn ideas into dependable applications, websites, and AI systems that people actually use.</p>
+          <hr class="people-divider">
+          <h3>Vision</h3>
+          <p>We build long-term partnerships with our clients, using thoughtful design, solid code, and practical AI to improve customer experience and drive sustainable growth.</p>
+          <a class="pill solid" href="mailto:ben@brainleadercompany.com" style="margin-top: 2rem;">Talk to us</a>
         </div>
+
+        <div class="team-carousel" aria-label="Team members">
+          <div class="team-viewport">
+            <div class="team-track" id="team-track">
+              <article class="person">
+                <img src="images/team/ben-casual.jpg" alt="Ben">
+                <h3>Ben</h3>
+                <p class="role">Co-Founder</p>
+                <p>10+ years of experience in software development and team leadership.</p>
+              </article>
+              <article class="person">
+                <img src="images/team/georgi-casual.jpg" alt="Georgi">
+                <h3>Georgi</h3>
+                <p class="role">Co-Founder</p>
+                <p>AWS certified solutions architect. Created and managed Coca-Cola supply chain software in Europe.</p>
+              </article>
+              <article class="person">
+                <img src="images/team/hanna-p.jpg" alt="Hanna">
+                <h3>Hanna</h3>
+                <p class="role">Head of Marketing</p>
+                <p>10+ years of experience in B2B and B2C digital marketing, driving brand growth and acquisition.</p>
+              </article>
+              <article class="person">
+                <img src="images/team/dileep-casual.jpg" alt="Dileep">
+                <h3>Dileep</h3>
+                <p class="role">Developer</p>
+                <p>Full-stack developer with expertise in React and Node.js.</p>
+              </article>
+              <article class="person">
+                <img src="images/team/rishan-casual.jpg" alt="Rishan">
+                <h3>Rishan</h3>
+                <p class="role">UX Designer</p>
+                <p>Creative designer focused on building intuitive user experiences.</p>
+              </article>
+            </div>
+          </div>
+          <div class="team-nav">
+            <div class="team-dots" id="team-dots">
+              <button type="button" class="team-dot is-active" aria-label="Show Ben"></button>
+              <button type="button" class="team-dot" aria-label="Show Georgi"></button>
+              <button type="button" class="team-dot" aria-label="Show Hanna"></button>
+              <button type="button" class="team-dot" aria-label="Show Dileep"></button>
+              <button type="button" class="team-dot" aria-label="Show Rishan"></button>
+            </div>
+            <div class="team-arrows">
+              <button type="button" class="team-arrow" id="team-prev" aria-label="Previous team member">&#8592;</button>
+              <button type="button" class="team-arrow" id="team-next" aria-label="Next team member">&#8594;</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Team Section -->
-    <section id="team" class="py-16 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-12 text-center section-title mx-auto"
-                style="width: fit-content;">Our Team</h2>
-            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">Meet our talented team of professionals who
-                make the magic happen.</p>
-            <div class="flex flex-wrap justify-center gap-8">
-                <!-- Team Member 1 -->
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover-scale w-full max-w-xs sm:max-w-none sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] xl:w-[calc(20%-1.6rem)]">
-                    <img src="images/team/ben-p.png" alt="Ben" class="w-full aspect-[3/4] object-cover object-center">
-                    <div class="p-3">
-                        <h3 class="text-lg font-semibold mb-1">Ben</h3>
-                        <p class="text-indigo-600 mb-2">Co-Founder</p>
-                        <p class="text-gray-600 mb-2 text-sm">10+ years of experience in software development and team
-                            leadership.</p>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-linkedin"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Team Member 2 -->
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover-scale w-full max-w-xs sm:max-w-none sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] xl:w-[calc(20%-1.6rem)]">
-                    <img src="images/team/georgi-p.png" alt="Georgi" class="w-full aspect-[3/4] object-cover object-center">
-                    <div class="p-3">
-                        <h3 class="text-lg font-semibold mb-1">Georgi</h3>
-                        <p class="text-indigo-600 mb-2">Co-Founder</p>
-                        <p class="text-gray-600 mb-2 text-sm">AWS certified solutions architect. Created and
-                            managed the Coca-Cola supply chain software in Europe. Photography and the gym are his
-                            passions.</p>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-linkedin"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Team Member 3 -->
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover-scale w-full max-w-xs sm:max-w-none sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] xl:w-[calc(20%-1.6rem)]">
-                    <img src="images/team/dileep-p.png" alt="Dileep" class="w-full aspect-[3/4] object-cover object-center">
-                    <div class="p-3">
-                        <h3 class="text-lg font-semibold mb-1">Dileep</h3>
-                        <p class="text-indigo-600 mb-2">Developer</p>
-                        <p class="text-gray-600 mb-2 text-sm">Full-stack developer with expertise in React and Node.js.
-                        </p>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-linkedin"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-github"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Team Member 3 -->
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover-scale w-full max-w-xs sm:max-w-none sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] xl:w-[calc(20%-1.6rem)]">
-                    <img src="images/team/rishan-p.png" alt="Rishan" class="w-full aspect-[3/4] object-cover object-center">
-                    <div class="p-3">
-                        <h3 class="text-lg font-semibold mb-1">Rishan</h3>
-                        <p class="text-indigo-600 mb-2">UX Designer</p>
-                        <p class="text-gray-600 mb-2 text-sm">Creative designer focused on building intuitive user
-                            experiences.</p>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-linkedin"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-dribbble"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Team Member 4 -->
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover-scale w-full max-w-xs sm:max-w-none sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] xl:w-[calc(20%-1.6rem)]">
-                    <img src="images/team/damian-p.png" alt="Damian" class="w-full aspect-[3/4] object-cover object-center">
-                    <div class="p-3">
-                        <h3 class="text-lg font-semibold mb-1">Damian</h3>
-                        <p class="text-indigo-600 mb-2">Mentor</p>
-                        <p class="text-gray-600 mb-2 text-sm">Experienced mentor guiding teams in agile practices and
-                            professional development.</p>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-linkedin"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-indigo-600"><i class="fab fa-instagram"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="block tinted" id="activities">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>In Our <span>Spare Time</span></h2>
+          <p class="intro">We like to have fun in our spare time and continuously expand our knowledge through various activities.</p>
         </div>
+        <div class="spare">
+          <article>
+            <div class="spare-media">
+              <img src="images/spare/udemy.jpg" alt="Udemy course">
+            </div>
+            <div class="spare-body">
+              <h3>Udemy course</h3>
+              <p>Online course with 1500+ paying students and a 4.2 star rating building three mobile apps.</p>
+            </div>
+          </article>
+          <article>
+            <div class="spare-media">
+              <img src="images/spare/guh.jpg" alt="Great Uni Hack">
+            </div>
+            <div class="spare-body">
+              <h3>Great Uni Hack mentor</h3>
+              <p>Mentoring student teams at Great Uni Hack.</p>
+            </div>
+          </article>
+          <article>
+            <div class="spare-media">
+              <img src="images/spare/escp.jpg" alt="ESCP lecturing">
+            </div>
+            <div class="spare-body">
+              <h3>ESCP Masters lecturing</h3>
+              <p>Ran the "IoT for Marketers" Masters module, rated by students as the best of their year.</p>
+            </div>
+          </article>
+          <article>
+            <div class="spare-media">
+              <img src="images/spare/batur.jpg" alt="Traveling">
+            </div>
+            <div class="spare-body">
+              <h3>Traveling</h3>
+              <p>Two one-month working trips per year where the team takes Fridays off for adventures.</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Activities Section -->
-    <section id="activities" class="py-16 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl font-bold text-gray-800 mb-12 text-center section-title mx-auto"
-                style="width: fit-content;">In Our Spare Time</h2>
-            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">We like to have fun in our spare time and
-                continuously expand our knowledge through various activities.</p>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Activity 1 -->
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover-scale">
-                    <img src="https://brainleadercompany.com/images/udemy.png" alt="Udemy Course"
-                        class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Udemy Course</h3>
-                        <p class="text-gray-600 mb-4">The online course with 1500+ paying students and 4.2 star rating
-                            guides through writing three mobile apps.</p>
-                    </div>
-                </div>
-                <!-- Activity 2 -->
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover-scale">
-                    <img src="images/GUH-2-2018.png" alt="Great Uni Hack" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Great Uni Hack Mentor</h3>
-                        <p class="text-gray-600 mb-4">Mentoring student teams at Great Uni Hack.</p>
-                    </div>
-                </div>
-                <!-- Activity 3 -->
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover-scale">
-                    <img src="https://brainleadercompany.com/images/escp1.jpg" alt="ESCP Lecturing"
-                        class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">ESCP Masters Lecturing</h3>
-                        <p class="text-gray-600 mb-4">We ran the "IoT for Marketers" module for the Masters course,
-                            rated by students as the best module of their year.</p>
-                    </div>
-                </div>
-                <!-- Activity 4 -->
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover-scale">
-                    <img src="https://brainleadercompany.com/images/batur.jpg" alt="Traveling"
-                        class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-semibold mb-2">Traveling</h3>
-                        <p class="text-gray-600 mb-4">We enjoy two one-month working trips per year where the team can
-                            spend time together and take Fridays off for adventures.</p>
-                    </div>
-                </div>
-            </div>
+    <section class="close-section">
+      <div class="close">
+        <div class="wrap">
+          <h2>Ready To Build Your Next App?</h2>
+          <p>Let's discuss how we can help you create a high-quality digital product that meets your business objectives.</p>
+          <a class="pill solid" href="mailto:ben@brainleadercompany.com">Get in touch</a>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Call to Action -->
-    <section class="gradient-bg py-16 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Build Your Next App?</h2>
-            <p class="text-xl max-w-2xl mx-auto mb-8">Let's discuss how we can help you create a high-quality digital
-                product that meets your business objectives.</p>
-            <a href="mailto:ben@brainleadercompany.com"
-                class="bg-white text-indigo-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300 inline-block">
-                Get in Touch</a>
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <div class="foot-brand">
+          <img class="mark" src="images/BLC-logo-short.png" alt="">
+          <span>BRAINLEADER</span>
         </div>
-    </section>
+        <p style="margin: 0; max-width: 26rem;">App development company based in London and Manchester, UK, and Dubai, UAE, delivering high-quality digital products with clean code and agile methodologies.</p>
+      </div>
+      <div>
+        <strong>On this page</strong>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#process">Work process</a></li>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <a class="foot-email" href="mailto:ben@brainleadercompany.com">ben@brainleadercompany.com</a>
+        <p style="margin: 0.5rem 0 0;">London · Manchester · Dubai</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="legal">&copy; <script>document.write(new Date().getFullYear())</script> Brain Leader Company.</p>
+    </div>
+  </footer>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-3 gap-8">
-                <div>
-                    <h3 class="text-xl font-bold mb-4">Brain Leader</h3>
-                    <p class="text-gray-400">App development company based in London and Manchester, UK, and Dubai, UAE, delivering high-quality digital
-                        products with clean code and agile methodologies.</p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
-                    <ul class="space-y-2">
-                        <li><a href="#services" class="text-gray-400 hover:text-white transition">Services</a></li>
-                        <li><a href="#process" class="text-gray-400 hover:text-white transition">Work Process</a></li>
-                        <li><a href="#activities" class="text-gray-400 hover:text-white transition">Activities</a>
-                        </li>
-                        <li><a href="#vision" class="text-gray-400 hover:text-white transition">Our Vision</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xl font-bold mb-4">Connect With Us</h3>
-                    <div class="flex space-x-4">
-                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-linkedin"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-github"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-instagram"></i></a>
-                    </div>
-                    <p class="text-gray-400 mt-4">ben@brainleadercompany.com</p>
-                </div>
-            </div>
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-                <p>&copy;
-                    <script>document.write(new Date().getFullYear())</script> Brain Leader Company. All rights reserved.
-                </p>
-            </div>
-        </div>
-    </footer>
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const links = document.getElementById('nav-links');
+    btn.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }));
 
-    <script>
-        // Mobile menu toggle
-        const mobileMenuButton = document.querySelector('.mobile-menu-button');
-        const mobileMenu = document.querySelector('.mobile-menu');
+    const words = ["Applications", "Websites", "AI System"];
+    const live = document.getElementById("rotator-live");
+    const heading = live.closest("h1");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let wordIndex = 0;
 
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+    function paint(word, from) {
+      live.replaceChildren();
+      [...word].forEach((ch, idx) => {
+        const letter = document.createElement("span");
+        letter.textContent = ch === " " ? "\u00a0" : ch;
+        letter.style.transform = "translateY(" + from + ")";
+        if (!reduce) {
+          letter.style.transition = "transform .55s cubic-bezier(.22,1,.36,1) " + (idx * 0.032) + "s";
+        }
+        live.appendChild(letter);
+      });
+      if (reduce) {
+        live.querySelectorAll("span").forEach(letter => { letter.style.transform = "none"; });
+        return;
+      }
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          live.querySelectorAll("span").forEach(letter => { letter.style.transform = "translateY(0)"; });
         });
+      });
+    }
 
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-    </script>
+    function clearWord() {
+      const letters = [...live.querySelectorAll("span")];
+      if (!letters.length || reduce) return Promise.resolve();
+      letters.forEach((letter, idx) => {
+        letter.style.transition = "transform .42s cubic-bezier(.55,0,1,.45) " + (idx * 0.026) + "s";
+        letter.style.transform = "translateY(-110%)";
+      });
+      const wait = 460 + (letters.length - 1) * 26;
+      return new Promise(resolve => setTimeout(resolve, wait));
+    }
+
+    paint(words[0], "110%");
+    setInterval(async () => {
+      await clearWord();
+      wordIndex = (wordIndex + 1) % words.length;
+      heading.setAttribute("aria-label", "Develop " + words[wordIndex]);
+      paint(words[wordIndex], "110%");
+    }, 3200);
+
+    const svcPhone = document.getElementById("svc-phone");
+    const svcLabel = document.getElementById("svc-phone-label");
+    document.querySelectorAll(".svc-card").forEach(card => {
+      card.addEventListener("mouseenter", () => {
+        if (svcPhone) svcPhone.classList.add("is-lit");
+        if (svcLabel) svcLabel.textContent = card.dataset.label || "BRAINLEADER";
+      });
+      card.addEventListener("mouseleave", () => {
+        if (svcPhone) svcPhone.classList.remove("is-lit");
+        if (svcLabel) svcLabel.textContent = "BRAINLEADER";
+      });
+    });
+
+    const teamTrack = document.getElementById("team-track");
+    const teamDots = [...document.querySelectorAll("#team-dots .team-dot")];
+    const teamPrev = document.getElementById("team-prev");
+    const teamNext = document.getElementById("team-next");
+    let teamIndex = 0;
+    function setTeamSlide(i) {
+      teamIndex = (i + teamDots.length) % teamDots.length;
+      if (teamTrack) teamTrack.style.transform = "translateX(-" + (teamIndex * 100) + "%)";
+      teamDots.forEach((d, idx) => d.classList.toggle("is-active", idx === teamIndex));
+    }
+    if (teamPrev) teamPrev.addEventListener("click", () => setTeamSlide(teamIndex - 1));
+    if (teamNext) teamNext.addEventListener("click", () => setTeamSlide(teamIndex + 1));
+    teamDots.forEach((dot, idx) => dot.addEventListener("click", () => setTeamSlide(idx)));
+
+    const processPanels = [...document.querySelectorAll("#process-panels li")];
+    processPanels.forEach(panel => {
+      const activate = () => {
+        processPanels.forEach(p => p.classList.toggle("is-active", p === panel));
+      };
+      panel.addEventListener("mouseenter", activate);
+      panel.addEventListener("click", activate);
+    });
+  </script>
 </body>
-
-</html>
-
 </html>
