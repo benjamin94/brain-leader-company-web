@@ -156,31 +156,60 @@
   /* Hero */
   .hero {
     position: relative;
-    padding: 4.5rem 0 3.5rem;
+    isolation: isolate;
+    min-height: min(78vh, 720px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5.5rem 0 4.75rem;
     text-align: center;
     overflow: hidden;
     background:
-      radial-gradient(60% 50% at 50% 0%, rgba(47, 140, 255, 0.09) 0%, rgba(47, 140, 255, 0) 70%),
-      var(--paper);
+      radial-gradient(58% 48% at 50% 18%, rgba(47, 140, 255, 0.14) 0%, rgba(47, 140, 255, 0) 68%),
+      radial-gradient(42% 36% at 18% 88%, rgba(29, 78, 216, 0.06) 0%, rgba(29, 78, 216, 0) 70%),
+      radial-gradient(38% 34% at 84% 78%, rgba(47, 140, 255, 0.07) 0%, rgba(47, 140, 255, 0) 72%),
+      linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
   }
-  .hero-lockup {
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 5.5rem;
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, var(--surface) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 52rem;
+  }
+  .hero-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
-    padding: 0.42rem 1rem 0.42rem 0.55rem;
+    gap: 0.55rem;
+    margin: 0 0 1.35rem;
+    padding: 0.4rem 0.95rem 0.4rem 0.45rem;
     border-radius: 999px;
-    background: var(--surface);
+    background: rgba(255, 255, 255, 0.8);
     border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.78rem;
     font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 0.09em;
-    color: var(--ink);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .hero-kicker img {
+    width: 1.35rem;
+    height: 1.35rem;
+    object-fit: contain;
   }
   .hero h1 {
-    margin: 1.5rem 0 1.15rem;
-    font-size: clamp(2.4rem, 5.4vw, 4.75rem);
-    line-height: 1.02;
-    letter-spacing: -0.045em;
+    margin: 0 0 1.35rem;
+    font-size: clamp(2.75rem, 6.2vw, 5.15rem);
+    line-height: 0.98;
+    letter-spacing: -0.048em;
     font-weight: 800;
     color: var(--ink);
     display: flex;
@@ -209,36 +238,22 @@
   .rotator-live span { display: inline-block; will-change: transform; }
 
   .hero-lead {
-    margin: 0 auto 2.75rem;
-    max-width: 44rem;
+    margin: 0 auto 2.15rem;
+    max-width: 34rem;
     color: var(--muted);
-    font-size: clamp(1.02rem, 1.4vw, 1.16rem);
-    line-height: 1.65;
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    line-height: 1.6;
   }
-  .scene {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
   }
-  .scene img {
-    width: 100%;
-    height: clamp(260px, 34vw, 460px);
-    object-fit: cover;
-    object-position: center;
-    display: block;
-  }
-  .scene .pill {
-    position: absolute;
-    left: 50%;
-    bottom: 6.5%;
-    transform: translateX(-50%);
-    backdrop-filter: blur(10px);
-  }
-  .scene .pill:hover {
-    transform: translate(-50%, -2px);
+  .hero-cta .pill.ghost {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
   }
 
   /* Sections */
@@ -975,7 +990,12 @@
     }
     .nav-links.open { display: flex; }
     .nav-links a.nav-cta { margin: 0.4rem 0 0; }
-    .hero { padding: 3rem 0 2.5rem; }
+    .hero {
+      min-height: auto;
+      padding: 3.5rem 0 3.25rem;
+    }
+    .hero h1 { font-size: clamp(2.35rem, 11vw, 3.1rem); }
+    .hero-lead { max-width: 28rem; }
     section.block { padding: 4rem 0; }
     .services { padding: 4.5rem 0 4rem; }
     .spare { grid-template-columns: 1fr; }
@@ -1020,6 +1040,10 @@
   <main id="top">
     <section class="hero">
       <div class="wrap">
+        <p class="hero-kicker">
+          <img src="images/BLC-logo-short.png" alt="" class="mark">
+          Brain Leader Company
+        </p>
         <h1 aria-label="Develop Applications">
           <span>Develop</span>
           <span class="rotator">
@@ -1031,11 +1055,11 @@
             <span class="rotator-live" id="rotator-live" aria-hidden="true"></span>
           </span>
         </h1>
-        <p class="hero-lead">We design, develop and deliver digital solutions that help businesses move forward. Whether you're launching an MVP, building a custom application, modernising existing systems or integrating AI into your workflow, we partner with you from concept to execution with clarity, speed and purpose.</p>
-      </div>
-      <div class="scene">
-        <img src="images/hero-banner-clean.jpg" alt="Brain Leader Company web and app projects">
-        <a class="pill" href="mailto:ben@brainleadercompany.com">Talk to us</a>
+        <p class="hero-lead">We design and ship apps, websites and AI systems that help businesses move forward, from first idea to launch.</p>
+        <div class="hero-cta">
+          <a class="pill solid" href="mailto:ben@brainleadercompany.com">Talk to us</a>
+          <a class="pill ghost" href="#work">See our work</a>
+        </div>
       </div>
     </section>
 
